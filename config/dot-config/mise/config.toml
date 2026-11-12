@@ -1,5 +1,5 @@
 [tools]
-python = "latest"
+python = "3.12"
 bat = "latest"
 delta = "latest"
 fzf = "latest"
@@ -12,3 +12,4 @@ shfmt = "latest"
 cookiecutter = "latest"
 watchexec = "latest"
 node = "latest"
+hyperfine = "latest"

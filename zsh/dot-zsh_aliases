@@ -47,3 +47,6 @@ alias showpath='echo $PATH | tr ":" "\n" | nl'
 alias comp='compdef _gnu_generic'
 
 alias today='date "+%Y-%m-%d"'
+
+
+alias context='git ls-files | fzf --multi | files-to-prompt | clipcopy'

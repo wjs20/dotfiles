@@ -37,8 +37,8 @@ o.showmatch       = true
 o.termguicolors   = true
 o.syntax          = 'on'
 o.signcolumn      = 'yes'
-o.winblend        = 30
-o.pumblend        = 30
+-- o.winblend        = 30
+-- o.pumblend        = 30
 
 o.filetype        = 'on'
 

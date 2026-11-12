@@ -1,4 +1,3 @@
-# zmodload zsh/zprof
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -189,5 +188,4 @@ if [ -n "$NVIM" ]; then
         alias nvim='echo "No nesting!"'
     fi
 fi
-
-# zprof
+source ~/.jupytext-complete.zsh
