@@ -1,8 +1,7 @@
 return {
     {
         "hrsh7th/nvim-cmp",
-        event = "InsertEnter",
-
+        event = { "InsertEnter", "CmdlineEnter" },
         dependencies = {
             "hrsh7th/cmp-nvim-lsp",
             "hrsh7th/cmp-cmdline",
@@ -39,10 +38,15 @@ return {
                 }),
 
                 sources = cmp.config.sources({
-                    { name = "buffer" },
                     { name = "nvim_lsp" },
                     { name = "luasnip" },
+                    { name = "buffer" },
+                    { name = "path" },
                 }),
+
+                experimental = {
+                    ghost_text = true,
+                }
             }
         end,
 
@@ -62,9 +66,9 @@ return {
             -- Command line (:)
             cmp.setup.cmdline(":", {
                 mapping = cmp.mapping.preset.cmdline(),
-                completion = {
-                    autocomplete = { cmp.TriggerEvent.TextChanged },
-                },
+                -- completion = {
+                --     autocomplete = { cmp.TriggerEvent.TextChanged },
+                -- },
                 sources = cmp.config.sources({
                     { name = "path" },
                 }, {
