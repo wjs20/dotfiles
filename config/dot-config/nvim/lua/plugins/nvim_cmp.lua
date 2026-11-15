@@ -5,7 +5,7 @@ return {
 
         dependencies = {
             "hrsh7th/cmp-nvim-lsp",
-            -- "hrsh7th/cmp-cmdline",
+            "hrsh7th/cmp-cmdline",
             'hrsh7th/cmp-buffer',
             'hrsh7th/cmp-path',
 
@@ -51,26 +51,29 @@ return {
 
             cmp.setup(opts)
 
-            -- -- Search (/ and ?)
-            -- cmp.setup.cmdline({ "/", "?" }, {
-            --     mapping = cmp.mapping.preset.cmdline(),
-            --     sources = {
-            --         { name = "buffer" },
-            --     },
-            -- })
+            -- Search (/ and ?)
+            cmp.setup.cmdline({ "/", "?" }, {
+                mapping = cmp.mapping.preset.cmdline(),
+                sources = {
+                    { name = "buffer" },
+                },
+            })
 
             -- Command line (:)
-            -- cmp.setup.cmdline(":", {
-            --     mapping = cmp.mapping.preset.cmdline(),
-            --     sources = cmp.config.sources({
-            --         { name = "path" },
-            --     }, {
-            --         { name = "cmdline" },
-            --     }),
-            --     matching = {
-            --         disallow_symbol_nonprefix_matching = false,
-            --     },
-            -- })
+            cmp.setup.cmdline(":", {
+                mapping = cmp.mapping.preset.cmdline(),
+                completion = {
+                    autocomplete = { cmp.TriggerEvent.TextChanged },
+                },
+                sources = cmp.config.sources({
+                    { name = "path" },
+                }, {
+                    { name = "cmdline" },
+                }),
+                matching = {
+                    disallow_symbol_nonprefix_matching = false,
+                },
+            })
         end,
     }
 
