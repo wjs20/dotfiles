@@ -1,3 +1,5 @@
+# zmodload zsh/zprof
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -49,6 +51,9 @@ DISABLE_MAGIC_FUNCTIONS="true"
 # Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
 # COMPLETION_WAITING_DOTS="true"
 
+# Speeds up startup time
+ZSH_DISABLE_COMPFIX=true
+
 # Uncomment the following line if you want to disable marking untracked files
 # under VCS as dirty. This makes repository status check for large repositories
 # much, much faster.
@@ -90,7 +95,9 @@ plugins=(
 # User configuration
 source $ZSH/oh-my-zsh.sh
 
-eval "$(~/.local/bin/mise activate zsh)"
+# toggle if you want to use the [env] functionality of mise
+# eval "$(~/.local/bin/mise activate zsh)"
+export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # export MANPATH="/usr/local/man:$MANPATH"
 
@@ -167,7 +174,9 @@ restart-shell () { exec -l $SHELL }
 
 export PATH="/home/ws/.pixi/bin:$PATH"
 
-eval "$(pixi completion --shell zsh)"
+
+pixi_completions="$HOME/.oh-my-zsh/custom/completions/_pixi"
+test -f $pixi_completions || pixi completion --shell zsh > $pixi_completions
 source /home/ws/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 zless () { zcat "$@" | less }
@@ -189,3 +198,5 @@ if [ -n "$NVIM" ]; then
     fi
 fi
 source ~/.jupytext-complete.zsh
+
+# zprof
